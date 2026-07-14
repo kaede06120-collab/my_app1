@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="manifest.json">
+    <title>かわいい時計</title>
+    <style>
+        body {
+            /* 暖かく柔らかいグラデーション背景 */
+            background: linear-gradient(135deg, #FFEFBA, #FFFBFA);
+            color: #8D6E63; /* 文字は優しいブラウン */
+            font-family: 'Hiragino Maru Gothic ProW4', 'Maru Gothic', sans-serif; /* 丸ゴシック体 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+            overflow: hidden;
+        }
+        .clock-container {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3); /* ピンクのシャドウ */
+            text-align: center;
+            position: relative;
+        }
+        .date {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #A1887F;
+            letter-spacing: 1px;
+        }
+        .time {
+            font-size: 5.5rem;
+            font-weight: bold;
+            color: #FF8A80; /* メインの時間はサンゴピンク */
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 5px rgba(255, 138, 128, 0.2);
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+        }
+        .seconds {
+            font-size: 2.2rem;
+            margin-left: 10px;
+            color: #FFAB91; /* 秒数は少しオレンジより */
+            font-weight: normal;
+        }
+        /* かわいいキャラクターのイラスト（CSSで描画） */
+        .mascot {
+            font-size: 3rem;
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div class="date" id="date">YYYY/MM/DD</div>
+        <div class="time">
+            <span id="hours-minutes">00:00</span>
+            <span class="seconds" id="seconds">00</span>
+        </div>
+        <div class="mascot">🐰🥕</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // 日付の取得とフォーマット
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const weeks = ['日', '月', '火', '水', '木', '金', '土'];
+            const week = weeks[now.getDay()];
+            
+            // 時間の取得とフォーマット
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            // HTMLへの反映
+            document.getElementById('date').innerText = `${year}年${month}月${day}日 (${week})`;
+            document.getElementById('hours-minutes').innerText = `${hours}:${minutes}`;
+            document.getElementById('seconds').innerText = seconds;
+        }
+
+        // 1秒ごとに実行
+        setInterval(updateClock, 1000);
+        
+        // 読み込み時にすぐに一度実行
+        updateClock();
+    </script>
+</body>
+</html>
